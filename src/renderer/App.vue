@@ -100,6 +100,7 @@
     <FtProgressBar
       v-if="showProgressBar"
     />
+    <ControllerNavigation />
   </div>
 </template>
 
@@ -110,6 +111,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import FtFlexBox from './components/ft-flex-box/ft-flex-box.vue'
+import ControllerNavigation from './components/ControllerNavigation.vue'
 import TopNav from './components/TopNav/TopNav.vue'
 import SideNav from './components/SideNav/SideNav.vue'
 import FtNotificationBanner from './components/FtNotificationBanner/FtNotificationBanner.vue'
