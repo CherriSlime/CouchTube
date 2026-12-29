@@ -106,6 +106,7 @@
 
 <script setup>
 import { marked } from 'marked'
+import './App.tv.css'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
