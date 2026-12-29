@@ -2,7 +2,7 @@ import packageDetails from '../package.json' with { type: 'json' }
 
 /** @satisfies {import('electron-builder').Configuration} */
 export default {
-  appId: `io.freetubeapp.${packageDetails.name}`,
+  appId: `io.couchtube.${packageDetails.name}`,
   copyright: 'Copyleft © 2020-2026',
   // asar: false,
   // compression: 'store',
@@ -12,7 +12,7 @@ export default {
   },
   protocols: [
     {
-      name: 'FreeTube',
+      name: 'CouchTube',
       schemes: [
         'freetube'
       ]
