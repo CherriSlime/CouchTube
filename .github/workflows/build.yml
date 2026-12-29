@@ -5,7 +5,7 @@ name: Build
 
 on:
   push:
-    branches: [ master, development, '**-RC' ]
+    branches: [ master, development, couch-tube-enhancements, '**-RC' ]
     paths-ignore:
       - 'README.md'
       - '.github/**/*.md'
