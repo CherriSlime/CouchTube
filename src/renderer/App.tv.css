@@ -1,0 +1,295 @@
+/* CouchTube television-first interface */
+:root {
+  color-scheme: dark;
+  --couch-tv-bg: #101114;
+  --couch-tv-surface: #1b1d22;
+  --couch-tv-surface-raised: #252830;
+  --couch-tv-accent: #f03b4f;
+  --couch-tv-text: #f7f7f8;
+  --couch-tv-muted: #a6a9b2;
+}
+
+body {
+  background: var(--couch-tv-bg) !important;
+  color: var(--couch-tv-text);
+}
+
+.app {
+  min-height: 100%;
+  background: var(--couch-tv-bg);
+  flex-wrap: nowrap;
+}
+
+.app > .topNav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 76px;
+  padding-inline: 28px;
+  background: rgb(16 17 20 / 96%);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  box-shadow: none;
+  backdrop-filter: blur(18px);
+}
+
+.app > .topNav .side {
+  gap: 16px;
+}
+
+.app > .topNav .navButton,
+.app > .topNav .ftIconButton {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.app > .topNav .middle {
+  max-width: 720px;
+}
+
+.app > .topNav .searchContainer {
+  gap: 14px;
+}
+
+.app > .topNav .searchInput {
+  min-height: 48px;
+  font-size: 18px;
+}
+
+.app > .sideNav {
+  position: fixed;
+  inset: 76px auto 0 0;
+  z-index: 5;
+  width: 224px;
+  height: calc(100vh - 76px);
+  overflow: auto;
+  background: #17191e;
+  border-right: 1px solid rgb(255 255 255 / 7%);
+  box-shadow: none;
+}
+
+.app > .sideNav .inner {
+  width: 224px;
+  padding: 18px 12px 28px;
+}
+
+.app > .sideNav .navOption,
+.app > .sideNav .navChannel {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  margin-block: 5px;
+  border-radius: 12px;
+  font-size: 17px;
+}
+
+.app > .sideNav .navOption .thumbnailContainer,
+.app > .sideNav .navChannel .thumbnailContainer {
+  position: static;
+  flex: 0 0 30px;
+  width: 30px;
+  margin: 0;
+  transform: none;
+}
+
+.app > .sideNav .navIcon {
+  width: 27px;
+  height: 27px;
+}
+
+.app > .sideNav .navLabel,
+.app > .sideNav .navChannel .navLabel {
+  display: block;
+  margin: 0;
+  text-align: start;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.app > .sideNav .navChannel {
+  min-height: 48px;
+}
+
+.app > .sideNav .channelThumbnail {
+  width: 32px;
+  height: 32px;
+}
+
+.app > .sideNav hr {
+  width: 88%;
+  margin-block: 16px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.app > .flexBox.routerView {
+  min-width: 0;
+  margin: 104px 34px 36px 258px;
+}
+
+.app .banner {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.app .ft-card {
+  max-width: 1800px;
+  margin: 0 0 28px;
+  padding: 24px 28px 30px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 18px;
+  background: var(--couch-tv-surface);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 18%);
+}
+
+.app h1,
+.app h2 {
+  color: var(--couch-tv-text);
+  font-size: clamp(25px, 2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.app .ft-list-video {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 14px;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.app .ft-list-video .thumbnailImage {
+  border-radius: 12px;
+}
+
+.app .ft-list-video .h3Title {
+  color: var(--couch-tv-text);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.app .ft-list-video .infoLine,
+.app .ft-list-video .channelName,
+.app .ft-list-video .uploadedTime,
+.app .ft-list-video .viewCount {
+  color: var(--couch-tv-muted);
+  font-size: 13px;
+}
+
+.app :is(button, a, [role="button"], [role="tab"], input, select, textarea) {
+  scroll-margin: 120px;
+}
+
+body.controller-mode .app :is(a[href], button:not(:disabled), [role="button"], [role="tab"], input, select, textarea):focus,
+.app :is(a[href], button:not(:disabled), [role="button"], [role="tab"], input, select, textarea):focus-visible {
+  outline: 3px solid var(--couch-tv-accent) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 7px rgb(240 59 79 / 20%) !important;
+  border-radius: 12px;
+}
+
+.app .tab {
+  min-height: 52px;
+  padding: 14px 22px;
+  font-size: 17px;
+}
+
+.app input,
+.app select,
+.app textarea {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.app .ftButton,
+.app button {
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .app > .sideNav {
+    width: 84px;
+  }
+
+  .app > .sideNav .inner {
+    width: 84px;
+    padding-inline: 7px;
+  }
+
+  .app > .sideNav .navOption,
+  .app > .sideNav .navChannel {
+    justify-content: center;
+    padding-inline: 6px;
+  }
+
+  .app > .sideNav .navLabel {
+    display: none;
+  }
+
+  .app > .flexBox.routerView {
+    margin-inline-start: 112px;
+    margin-inline-end: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app {
+    flex-wrap: wrap;
+  }
+
+  .app > .topNav {
+    height: 64px;
+    padding-inline: 8px;
+  }
+
+  .app > .sideNav {
+    inset: auto 0 0;
+    width: 100%;
+    height: 76px;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+    border-right: 0;
+  }
+
+  .app > .sideNav .inner {
+    display: flex;
+    width: 100%;
+    height: 76px;
+    padding: 4px;
+    overflow: auto;
+  }
+
+  .app > .sideNav .navOption {
+    flex: 1 0 66px;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 5px;
+  }
+
+  .app > .sideNav .navOption .thumbnailContainer {
+    flex: 0 0 auto;
+    width: 24px;
+  }
+
+  .app > .sideNav .navIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app > .sideNav .navLabel {
+    display: block;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .app > .flexBox.routerView {
+    margin: 84px 10px 92px;
+    width: 100%;
+  }
+
+  .app .ft-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
